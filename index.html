@@ -29,6 +29,27 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 <div class="box secret"><div class="row"><span>Secret code</span><b id="code"></b></div><div class="row"><span>Total cost (CP + ₹50)</span><b id="tc"></b></div><div class="row"><span>Profit at selling price</span><b id="pf"></b></div></div>
 <details class="box secret"><summary>Settings</summary><table><thead><tr><th>CP slab<th>Selling ×<th>Tag ×</tr></thead><tbody id="tb"></tbody></table><small>Price = (CP + ₹50) × multiplier. Secret code: number = hundreds of total cost, π = plus ₹50. Rounded up to the next ₹50.</small><label class="chk"><input type="checkbox" id="end" checked>Tag price endings like ₹1249 / ₹2399</label></details>
 <b id="sp" hidden></b><b id="mn" hidden></b><b id="ds" hidden></b>
+<style>
+.bl{display:grid;gap:8px}.bl button,.wa{width:100%}.li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}.li span{min-width:0;overflow-wrap:anywhere}.li button{width:auto;flex:none}
+.wa{display:block;box-sizing:border-box;text-align:center;padding:13px;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none}
+.fl{display:grid;gap:3px;font-size:13px}.private .fl.secret{display:none}
+</style>
+<details class="box"><summary>Create bill</summary><div class="bl">
+<label class="fl">Item name<input id="bi" ></label>
+<label class="fl">Tag price MRP (₹)<input id="bm1" type="number" inputmode="numeric"></label>
+<label class="fl">Selling price SP (₹)<input id="bsp" type="number" inputmode="numeric"></label>
+<label class="fl">Quantity<input id="bq" type="number" inputmode="numeric" value="1"></label>
+<button type="button" id="ba">Add item</button>
+<div id="bl" aria-live="polite"></div>
+<div class="row"><span>Total</span><b id="bt">₹0</b></div>
+<div class="row secret"><span>Approx. profit (after ₹50 per piece)</span><b id="bpf">₹0</b></div>
+<p id="bm" aria-live="polite" style="margin:0"></p>
+<a class="wa secret" id="bo" target="_blank" rel="noopener" href="#">Send to me (with CP and profit)</a>
+<label class="fl">Customer name (optional)<input id="bc" ></label>
+<label class="fl">Customer WhatsApp number<input id="bn2" type="tel" inputmode="numeric"></label>
+<a class="wa" id="bs" target="_blank" rel="noopener" href="#">Send to customer</a>
+<button type="button" id="bn">New bill</button>
+</div></details>
 </main>
 <script>
 const $=i=>document.getElementById(i);
@@ -58,4 +79,22 @@ function setMode(n){document.documentElement.dataset.mode=n?'night':'day';$('mod
 let night=false;try{night=localStorage.mode=='night'}catch(e){}
 setMode(night);
 $('mode').onclick=()=>{night=!night;setMode(night);try{localStorage.mode=night?'night':'day'}catch(e){}};
+</script>
+<script>
+(()=>{
+const ME='918299322537';let L=[];
+function findCp(m){let best=1e9,all=[];for(let c=1;c<=50000;c++){const d=Math.abs(price(c,1)-m);if(d<best){best=d;all=[c]}else if(d==best)all.push(c)}if(best>50)return 0;
+const own=all.filter(c=>[1000,2000,3000].every((st,i)=>i+1<=slab(c)||raw(c,slab(c),1)<=raw(st,i+1,1))),w=own.length?own:all,u=w.filter(c=>slab(c)==slab(w[w.length-1])),a=u[0],b=u[u.length-1];return Math.min(b,Math.max(a,Math.round((a+b)/50)*25))}
+const sum=f=>L.reduce((s,i)=>s+f(i)*i.q,0),total=()=>sum(i=>i.s),profit=()=>sum(i=>i.s-i.c-50),say=t=>$('bm').textContent=t;
+function draw(){$('bl').replaceChildren(...L.map((i,n)=>{const r=document.createElement('div'),t=document.createElement('span'),x=document.createElement('button');r.className='li';t.textContent=i.n+' · MRP ₹'+i.m+' · '+i.q+' × ₹'+i.s;x.type='button';x.textContent='Remove';x.onclick=()=>{L.splice(n,1);draw()};r.append(t,x);return r}));$('bt').textContent='₹'+total();$('bpf').textContent='₹'+profit()}
+$('ba').onclick=()=>{const m=+$('bm1').value,s=+$('bsp').value,q=+$('bq').value;if(!(m>0&&s>0&&q>0&&Number.isInteger(q)))return say('Enter tag price, selling price and quantity.');const c=findCp(m);if(!c)return say('No CP matches this tag price. Check the tag price.');L.push({n:$('bi').value.trim()||'Suit',c,m,s,q});['bi','bm1','bsp'].forEach(i=>$(i).value='');$('bq').value=1;say(s<(c+50)*1.1?'Added. Warning: this price is below your last price.':'Added.');draw()};
+function send(e,num,mine){if(!L.length||num.length!=12){e.preventDefault();return say(L.length?'Enter a 10 digit customer number.':'Add at least one item.')}
+const name=$('bc').value.trim(),out=[mine?'*SALE RECORD*':'*BILL*','Date: '+new Date().toLocaleString('en-IN')];if(name)out.push('Customer: '+name);
+L.forEach((i,n)=>{out.push('',(n+1)+'. '+i.n+' (Qty '+i.q+')');if(mine)out.push('CP (approx): ₹'+i.c,'MRP: ₹'+i.m,'SP: ₹'+i.s,'Profit: ₹'+(i.s-i.c-50)*i.q);else out.push('Price: ₹'+i.s+(i.q>1?' x '+i.q+' = ₹'+i.s*i.q:''))});
+out.push('','*Total: ₹'+total()+'*');if(mine)out.push('Total CP (approx): ₹'+sum(i=>i.c),'Expense: ₹'+sum(()=>50),'*Total profit (approx): ₹'+profit()+'*');else out.push('Thank you!');
+e.currentTarget.href='https://wa.me/'+num+'?text='+encodeURIComponent(out.join('\n'))}
+$('bo').onclick=e=>send(e,ME,true);
+$('bs').onclick=e=>{let w=$('bn2').value.replace(/\D/g,'');if(w.length==10)w='91'+w;send(e,w,false)};
+$('bn').onclick=()=>{L=[];['bc','bn2'].forEach(i=>$(i).value='');say('');draw()};
+})();
 </script>
