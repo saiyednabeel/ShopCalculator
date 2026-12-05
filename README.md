@@ -1,0 +1,2 @@
+# ShopCalculator
+calculator for shop 
