@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}</style>
+<title>Suit Price Calculator</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--fg:#172033;--mut:#5b6579;--ac:#3345c4;--on:#fff;--soft:#eceffd;--line:#dde2ee}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding-block:12px;padding-inline:16px;display:grid;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:0;font-size:19px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+button{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.tog{border-radius:22px;padding:0 14px;color:var(--ac);border-color:var(--ac);font-size:13px}
+label{color:var(--mut)}input{font:inherit;box-sizing:border-box;width:100%;min-height:44px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px}
+#cp{font-size:34px;font-weight:700;border:0;border-bottom:3px solid var(--ac);border-radius:0;padding:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.two{grid-template-columns:1fr 1fr;margin:0}.two button{min-height:52px;font-weight:600}
+.hero{background:var(--ac);color:var(--on);border-radius:14px;padding:14px;text-align:center}.hero b{display:block;font-size:50px}#mu{font-size:12px}
+#dr{margin:10px 0 0;padding:6px;border-radius:10px;background:var(--soft);font-size:34px;font-weight:700;text-align:center}#dr:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row span{color:var(--mut)}.row b{font-size:19px}
+b{font-variant-numeric:tabular-nums}summary{cursor:pointer;min-height:28px}table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:8px}th,td{padding:2px;font-size:12px;text-align:left}td input{text-align:center}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--fg)}.chk input{width:22px;min-height:22px}
+small{color:var(--mut);display:block}.private .secret{display:none!important}
+</style>
+<main>
+<header><h1>Suit Price Calculator</h1><button type="button" class="tog" id="hide" aria-pressed="false">Customer view</button></header>
+<div class="box secret"><label for="cp">Cost price (₹)</label><input id="cp" type="number" inputmode="numeric" value="2000"><div class="chips"><button type="button" data-v="700">₹700</button><button type="button" data-v="1000">₹1000</button><button type="button" data-v="2000">₹2000</button><button type="button" data-v="3500">₹3500</button></div></div>
+<div class="hero" aria-live="polite">Tag price<b id="tag"></b><span id="mu" class="secret"></span></div>
+<div class="box"><div class="chips two"><button type="button" data-p="sp" aria-pressed="false">Selling price</button><button type="button" data-p="mn" aria-pressed="false">Last price</button></div><p id="dr" aria-live="polite"></p></div>
+<div class="box secret"><div class="row"><span>Secret code</span><b id="code"></b></div><div class="row"><span>Total cost (CP + ₹50)</span><b id="tc"></b></div><div class="row"><span>Profit at selling price</span><b id="pf"></b></div></div>
+<details class="box secret"><summary>Settings</summary><table><thead><tr><th>CP slab<th>Selling ×<th>Tag ×</tr></thead><tbody id="tb"></tbody></table><small>Price = (CP + ₹50) × multiplier. Secret code: number = hundreds of total cost, π = plus ₹50. Rounded up to the next ₹50.</small><label class="chk"><input type="checkbox" id="end" checked>Tag price endings like ₹1249 / ₹2399</label></details>
+<b id="sp" hidden></b><b id="mn" hidden></b><b id="ds" hidden></b>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+let R=[[1.3,1.6],[1.23,1.55],[1.17,1.51],[1.15,1.34]];const N=['Under 1000','1000–1999','2000–2999','3000+'];
+try{const s=JSON.parse(localStorage.mult);if(s.length==4)R=s}catch(e){}
+R.forEach((row,i)=>{const tr=$('tb').insertRow();tr.insertCell().textContent=N[i];row.forEach((v,j)=>{const x=document.createElement('input');x.type='number';x.step='0.01';x.id='r'+i+j;x.value=v;x.setAttribute('aria-label',N[i]+(j?' tag':' selling')+' multiplier');x.oninput=()=>{R[i][j]=+x.value;go()};tr.insertCell().append(x)})});
+const slab=c=>c<1000?0:c<2000?1:c<3000?2:3;
+const raw=(c,k,j)=>(c+50)*R[k][j];
+function price(c,j){const k=slab(c);let v=raw(c,k,j);[1000,2000,3000].forEach((st,i)=>{if(i+1>k)v=Math.min(v,raw(st,i+1,j))});
+v=Math.round(v/50+1e-6)*50;return j&&$('end').checked?v-1:v}
+let pick='';
+const two=n=>{const u=Math.ceil(n/50);return String(Math.floor(u/2)).padStart(2,'0')+(u%2?'π':'')};
+function go(){const c=+$('cp').value,ok=c>0;
+const t=c+50,min=Math.ceil(t*11/10),s=ok&&Math.max(price(c,0),Math.ceil(min/50)*50),g=ok&&Math.max(price(c,1),s),m=v=>ok?'₹'+v:'–';
+$('tag').textContent=m(g);$('sp').textContent=m(s);$('tc').textContent=m(t);$('pf').textContent=m(s-t);$('ds').textContent=m(g-s);$('code').textContent=ok?two(t):'–';
+$('mu').textContent=ok?N[slab(c)]+': selling ×'+R[slab(c)][0]+', tag ×'+R[slab(c)][1]:'';
+$('mn').textContent=m(min);
+$('dr').textContent=pick&&ok?$(pick).textContent:'';
+try{localStorage.mult=JSON.stringify(R)}catch(e){}}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('cp').value=b.dataset.v;go()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pick=pick==b.dataset.p?'':b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>{const on=x.dataset.p==pick;x.setAttribute('aria-pressed',on);x.style.background=on?'var(--ac)':'transparent';x.style.color=on?'var(--on)':'var(--fg)'});go()});
+$('end').onchange=go;
+$('hide').onclick=()=>{if(pick)document.querySelector('[data-p="'+pick+'"]').click();const h=document.querySelector('main').classList.toggle('private');$('hide').setAttribute('aria-pressed',h);$('hide').textContent=h?'Shop view':'Customer view'};
+$('cp').onfocus=e=>e.target.select();
+$('cp').oninput=go;go();
+</script>
