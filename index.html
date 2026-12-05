@@ -18,9 +18,11 @@ label{color:var(--mut)}input{font:inherit;box-sizing:border-box;width:100%;min-h
 b{font-variant-numeric:tabular-nums}summary{cursor:pointer;min-height:28px}table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:8px}th,td{padding:2px;font-size:12px;text-align:left}td input{text-align:center}
 .chk{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--fg)}.chk input{width:22px;min-height:22px}
 small{color:var(--mut);display:block}.private .secret{display:none!important}
+:root[data-mode=night]{color-scheme:dark;--bg:#10131f;--card:#1a1f30;--fg:#eef0fa;--mut:#a8b0c8;--ac:#8f9dff;--on:#10131f;--soft:#272e48;--line:#363e5a}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}header{flex-wrap:wrap}
 </style>
 <main>
-<header><h1>Suit Price Calculator</h1><button type="button" class="tog" id="hide" aria-pressed="false">Customer view</button></header>
+<header><h1>Suit Price Calculator</h1><div class="btns"><button type="button" class="tog" id="mode">Night mode</button><button type="button" class="tog" id="hide" aria-pressed="false">Customer view</button></div></header>
 <div class="box secret"><label for="cp">Cost price (₹)</label><input id="cp" type="number" inputmode="numeric" value="2000"><div class="chips"><button type="button" data-v="700">₹700</button><button type="button" data-v="1000">₹1000</button><button type="button" data-v="2000">₹2000</button><button type="button" data-v="3500">₹3500</button></div></div>
 <div class="hero" aria-live="polite">Tag price<b id="tag"></b><span id="mu" class="secret"></span></div>
 <div class="box"><div class="chips two"><button type="button" data-p="sp" aria-pressed="false">Selling price</button><button type="button" data-p="mn" aria-pressed="false">Last price</button></div><p id="dr" aria-live="polite"></p></div>
@@ -52,4 +54,8 @@ $('end').onchange=go;
 $('hide').onclick=()=>{if(pick)document.querySelector('[data-p="'+pick+'"]').click();const h=document.querySelector('main').classList.toggle('private');$('hide').setAttribute('aria-pressed',h);$('hide').textContent=h?'Shop view':'Customer view'};
 $('cp').onfocus=e=>e.target.select();
 $('cp').oninput=go;go();
+function setMode(n){document.documentElement.dataset.mode=n?'night':'day';$('mode').textContent=n?'Day mode':'Night mode'}
+let night=false;try{night=localStorage.mode=='night'}catch(e){}
+setMode(night);
+$('mode').onclick=()=>{night=!night;setMode(night);try{localStorage.mode=night?'night':'day'}catch(e){}};
 </script>
