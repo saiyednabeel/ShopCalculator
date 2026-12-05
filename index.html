@@ -29,28 +29,30 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 <div id="pg" class="scr" hidden>
 <div class="box secret"><label for="cp">Cost price (₹)</label><input id="cp" type="number" inputmode="numeric" value="2000"><div class="chips"><button type="button" data-v="700">₹700</button><button type="button" data-v="1000">₹1000</button><button type="button" data-v="2000">₹2000</button><button type="button" data-v="3500">₹3500</button></div></div>
 <div class="hero" aria-live="polite">Tag price<b id="tag"></b><span id="mu" class="secret"></span></div>
-<div class="box"><div class="chips two"><button type="button" data-p="sp" aria-pressed="false">Selling price</button><button type="button" data-p="mn" aria-pressed="false">Last price</button></div><p id="dr" aria-live="polite"></p></div>
+<div class="box"><div class="chips two"><button type="button" data-p="sp" aria-pressed="false">Selling price</button><button type="button" data-p="mn" aria-pressed="false">Last price</button><button type="button" data-p="fr" aria-pressed="false" style="grid-column:1/-1">Fixed rate price</button></div><p id="dr" aria-live="polite"></p></div>
 <div class="box secret"><div class="row"><span>Secret code</span><b id="code"></b></div><div class="row"><span>Total cost (CP + ₹50)</span><b id="tc"></b></div><div class="row"><span>Profit at selling price</span><b id="pf"></b></div></div>
 <details class="box secret"><summary>Settings</summary><table><thead><tr><th>CP slab<th>Selling ×<th>Tag ×</tr></thead><tbody id="tb"></tbody></table><small>Price = (CP + ₹50) × multiplier. Secret code: number = hundreds of total cost, π = plus ₹50. Rounded up to the next ₹50.</small><label class="chk"><input type="checkbox" id="end" checked>Tag price endings like ₹1249 / ₹2399</label></details>
-<b id="sp" hidden></b><b id="mn" hidden></b><b id="ds" hidden></b>
+<b id="fr" hidden></b><b id="sp" hidden></b><b id="mn" hidden></b><b id="ds" hidden></b>
 </div>
 <style>
-.bl{display:grid;gap:8px}.bl button,.wa{width:100%}.li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}.li span{min-width:0;overflow-wrap:anywhere}.li button{width:auto;flex:none}
-.wa{display:block;box-sizing:border-box;text-align:center;padding:13px;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none}
-.fl{display:grid;gap:3px;font-size:13px}.private .fl.secret{display:none}
+.bl{display:grid;gap:8px}.bl button,.wa{width:100%}
+.fl{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.itm{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.hd{display:flex;justify-content:space-between;align-items:center}.bl .hd button{width:44px;flex:none}.hd strong{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>*{min-width:0}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:10px}.qty div{display:flex;align-items:center;gap:12px}.bl .qty button{width:48px;font-size:22px}.qty b{min-width:24px;text-align:center;font-size:20px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}.sw input{appearance:none;-webkit-appearance:none;flex:none;width:52px;min-height:30px;height:30px;margin:0;border-radius:15px;border:0;background:radial-gradient(circle at 15px 15px,#fff 11px,transparent 12px) #8a93a6;cursor:pointer}.sw input:checked{background:radial-gradient(circle at 37px 15px,#fff 11px,transparent 12px) #0b6b3a}
+.wa{display:block;box-sizing:border-box;text-align:center;padding:14px;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none}
 </style>
 <div id="bg" class="box bl" hidden>
-<label class="fl">Tag price MRP (₹)<input id="bm1" type="number" inputmode="numeric"></label>
-<label class="fl">Selling price SP (₹)<input id="bsp" type="number" inputmode="numeric"></label>
-<label class="fl">Quantity<input id="bq" type="number" inputmode="numeric" value="1"></label>
-<button type="button" id="ba">Add item</button>
-<div id="bl" aria-live="polite"></div>
+<label class="fl">Customer name<input id="bc"></label>
+<div id="items" class="bl"></div>
+<button type="button" id="ba">+ Add item</button>
 <div class="row"><span>Total</span><b id="bt">₹0</b></div>
+<label class="sw">Send bill to customer also<input type="checkbox" id="tc2" role="switch"></label>
+<label class="fl" id="numw" hidden>Customer WhatsApp number<input id="bn2" type="tel" inputmode="numeric"></label>
 <p id="bm" aria-live="polite" style="margin:0"></p>
-<a class="wa secret" id="bo" target="_blank" rel="noopener" href="#">Send to me (with CP and profit)</a>
-<label class="fl">Customer name (optional)<input id="bc" ></label>
-<label class="fl">Customer WhatsApp number<input id="bn2" type="tel" inputmode="numeric"></label>
-<a class="wa" id="bs" target="_blank" rel="noopener" href="#">Send to customer</a>
+<a class="wa" id="gen" target="_blank" rel="noopener" href="#">Generate bill</a>
 <button type="button" id="bn">New bill</button>
 </div>
 </main>
@@ -70,6 +72,7 @@ const t=c+50,min=Math.ceil(t*11/10),s=ok&&Math.max(price(c,0),Math.ceil(min/50)*
 $('tag').textContent=m(g);$('sp').textContent=m(s);$('tc').textContent=m(t);$('pf').textContent=m(s-t);$('ds').textContent=m(g-s);$('code').textContent=ok?two(t):'–';
 $('mu').textContent=ok?N[slab(c)]+': selling ×'+R[slab(c)][0]+', tag ×'+R[slab(c)][1]:'';
 $('mn').textContent=m(min);
+$('fr').textContent=ok?'₹'+Math.ceil(t*115/100/50)*50:'–';
 $('dr').textContent=pick&&ok?$(pick).textContent:'';
 try{localStorage.mult=JSON.stringify(R)}catch(e){}}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('cp').value=b.dataset.v;go()});
@@ -85,24 +88,46 @@ $('mode').onclick=()=>{night=!night;setMode(night);try{localStorage.mode=night?'
 </script>
 <script>
 (()=>{
-const ME='918299322537';let L=[];
+const ME='918299322537',SHOP='ZAM ZAM FASHION';let L=[],step=0;
+const say=t=>$('bm').textContent=t,blank=()=>({m:'',s:'',q:1,fx:false});
 function findCp(m){let best=1e9,all=[];for(let c=1;c<=50000;c++){const d=Math.abs(price(c,1)-m);if(d<best){best=d;all=[c]}else if(d==best)all.push(c)}if(best>50)return 0;
 const own=all.filter(c=>[1000,2000,3000].every((st,i)=>i+1<=slab(c)||raw(c,slab(c),1)<=raw(st,i+1,1))),w=own.length?own:all,u=w.filter(c=>slab(c)==slab(w[w.length-1])),a=u[0],b=u[u.length-1];return Math.min(b,Math.max(a,Math.round((a+b)/50)*25))}
-const sum=f=>L.reduce((s,i)=>s+f(i)*i.q,0),total=()=>sum(i=>i.s),profit=()=>sum(i=>i.s-i.c-50),say=t=>$('bm').textContent=t;
-function draw(){$('bl').replaceChildren(...L.map((i,n)=>{const r=document.createElement('div'),t=document.createElement('span'),x=document.createElement('button');r.className='li';t.textContent=(n+1)+'. MRP ₹'+i.m+' · '+i.q+' × ₹'+i.s;x.type='button';x.textContent='Remove';x.onclick=()=>{L.splice(n,1);draw()};r.append(t,x);return r}));$('bt').textContent='₹'+total()}
-$('ba').onclick=()=>{const m=+$('bm1').value,s=+$('bsp').value,q=+$('bq').value;if(!(m>0&&s>0&&q>0&&Number.isInteger(q)))return say('Enter tag price, selling price and quantity.');const c=findCp(m);if(!c)return say('No CP matches this tag price. Check the tag price.');L.push({c,m,s,q});['bm1','bsp'].forEach(i=>$(i).value='');$('bq').value=1;say(s<(c+50)*1.1?'Added. Warning: this price is below your last price.':'Added.');draw()};
-function send(e,num,mine){if(!L.length||num.length!=12){e.preventDefault();return say(L.length?'Enter a 10 digit customer number.':'Add at least one item.')}
-const name=$('bc').value.trim(),out=[mine?'*SALE RECORD*':'*BILL*','Date: '+new Date().toLocaleString('en-IN')];if(name)out.push('Customer: '+name);
-const row=(v,w)=>v.map((x,k)=>k?String(x).padStart(w[k]):String(x).padEnd(w[k])).join(''),line=n=>'-'.repeat(n),F='```';
-if(mine){const w=[2,2,6,6,6,7];out.push(F,row(['#','Q','CP~','MRP','SP','Profit'],w),line(29));L.forEach((i,n)=>out.push(row([n+1,i.q,i.c,i.m,i.s,(i.s-i.c-50)*i.q],w)));out.push(line(29),F,'*Total sale: ₹'+total()+'*','Total CP (approx): ₹'+sum(i=>i.c),'Expense: ₹'+sum(()=>50),'*Total profit (approx): ₹'+profit()+'*')}
-else{const w=[3,4,8,9];out.push(F,row(['#','Qty','Price','Amount'],w),line(24));L.forEach((i,n)=>out.push(row([n+1,i.q,i.s,i.s*i.q],w)));out.push(line(24),row(['','','TOTAL',total()],w),F,'Thank you!')}
-e.currentTarget.href='https://wa.me/'+num+'?text='+encodeURIComponent(out.join('\n'))}
-$('bo').onclick=e=>send(e,ME,true);
-$('bs').onclick=e=>{let w=$('bn2').value.replace(/\D/g,'');if(w.length==10)w='91'+w;send(e,w,false)};
-$('bn').onclick=()=>{L=[];['bc','bn2'].forEach(i=>$(i).value='');say('');draw()};
+const total=()=>L.reduce((t,i)=>t+(+i.s||0)*i.q,0);
+function reset(){step=0;$('gen').textContent='Generate bill'}
+function sum(){$('bt').textContent='₹'+total();reset();say('')}
+function el(t,cls,text){const e=document.createElement(t);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function btn(text,label,fn){const b=el('button','',text);b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function field(i,n,key,text){const l=el('label','fl',text),x=el('input');x.type='number';x.inputMode='numeric';x.id=key+n;x.value=i[key];x.oninput=()=>{i[key]=x.value;if(i.fx)i.m=i.s;sum()};l.append(x);return l}
+function stepper(i,n){const q=el('div','qty'),d=el('div'),v=el('b','',String(i.q));const ch=k=>{i.q=Math.max(1,i.q+k);v.textContent=i.q;sum()};d.append(btn('−','Decrease quantity of item '+n,()=>ch(-1)),v,btn('+','Increase quantity of item '+n,()=>ch(1)));q.append(el('span','','Quantity'),d);return q}
+function draw(){const last=L.length-1;$('items').replaceChildren(...L.map((i,n)=>{const c=el('div','itm'),h=el('div','hd');
+if(n<last){h.append(el('strong','',i.fx?'Price ₹'+i.s:'MRP ₹'+i.m+' · SP ₹'+i.s),btn('✕','Remove item '+(n+1),()=>{L.splice(n,1);draw()}));c.append(h,stepper(i,n+1));return c}
+const f=el('label','sw','Fixed rate item'),t=el('input');t.type='checkbox';t.id='fx'+n;t.setAttribute('role','switch');t.checked=i.fx;t.onchange=()=>{i.fx=t.checked;i.m=i.fx?i.s:'';draw()};f.append(t);
+const p=el('div',i.fx?'':'pair');if(i.fx)p.append(field(i,n,'s','Fixed price (₹)'));else p.append(field(i,n,'m','Tag price MRP (₹)'),field(i,n,'s','Selling price SP (₹)'));
+c.append(f,p,stepper(i,n+1));return c}));sum()}
+const row=(v,w)=>v.map((x,k)=>k?String(x).padStart(w[k]):String(x).padEnd(w[k])).join(''),F='```';
+function items(){const used=L.filter(i=>i.m||i.s);if(!used.length)return 'Enter the price of at least one item.';const out=[];
+for(const i of used){const n=L.indexOf(i)+1,s=+i.s,m=i.fx?s:+i.m;if(!(s>0&&m>0))return 'Fill the prices for item '+n+'.';
+let c,cost;if(i.fx){cost=Math.round(s/1.15);c=cost-50;if(c<=0)return 'Fixed price is too low for item '+n+'.'}else{c=findCp(m);if(!c)return 'No CP matches the tag price of item '+n+'.';cost=c+50}
+out.push({s,m,c,q:i.q,fx:i.fx,p:(s-cost)*i.q,low:!i.fx&&s<Math.ceil(cost*11/10)})}return out}
+function text(list,mine){const name=$('bc').value.trim(),tot=list.reduce((t,i)=>t+i.s*i.q,0),add=k=>list.reduce((t,i)=>t+k(i),0);
+const o=['*'+SHOP+'*',mine?'Sale record':'Bill','Date: '+new Date().toLocaleString('en-IN')];if(name)o.push('Customer: '+name);o.push(F);
+if(mine){const w=[2,2,6,6,6,7];o.push(row(['#','Q','CP~','Tag','SP','Profit'],w),'-'.repeat(29));list.forEach((i,n)=>o.push(row([n+1,i.q,i.c,i.m,i.s,i.p],w)));o.push('-'.repeat(29),F,'*Total sale: ₹'+tot+'*','Total CP (approx): ₹'+add(i=>i.c*i.q),'Expense: ₹'+add(i=>50*i.q),'*Total profit (approx): ₹'+add(i=>i.p)+'*');
+list.forEach((i,n)=>{if(i.fx)o.push('Item '+(n+1)+': fixed rate');if(i.low)o.push('Item '+(n+1)+': below last price')})}
+else{const w=[2,4,7,7,8];o.push(row(['#','Qty','Tag','Price','Amount'],w),'-'.repeat(28));list.forEach((i,n)=>o.push(row([n+1,i.q,i.m,i.s,i.s*i.q],w)));o.push('-'.repeat(28),row(['','','','TOTAL',tot],w),F);const save=add(i=>Math.max(0,i.m-i.s)*i.q);if(save)o.push('You saved: ₹'+save);o.push('Thank you for shopping with us!')}
+return o.join('\n')}
+$('gen').onclick=e=>{const a=e.currentTarget,list=items();if(typeof list=='string'){e.preventDefault();return say(list)}
+const both=$('tc2').checked;let num=$('bn2').value.replace(/\D/g,'');if(num.length==10)num='91'+num;if(both&&num.length!=12){e.preventDefault();return say('Enter a 10 digit customer number.')}
+const mine=!(both&&step==1);a.href='https://wa.me/'+(mine?ME:num)+'?text='+encodeURIComponent(text(list,mine));
+if(both&&mine){step=1;a.textContent='Now send to customer';say('Step 1: your copy. Press Send, come back and tap the button again.')}else{reset();say('WhatsApp opened. Press Send there.')}};
+$('ba').onclick=()=>{const i=L[L.length-1];if(!(+i.s>0&&(i.fx||+i.m>0)))return say(i.fx?'Enter the fixed price first.':'Enter the tag price and selling price first.');
+const r=items();if(typeof r=='string')return say(r);L.push(blank());draw();$('m'+(L.length-1)).focus()};
+$('tc2').onchange=()=>{$('numw').hidden=!$('tc2').checked;reset();say('')};
+$('bc').oninput=$('bn2').oninput=reset;
+$('bn').onclick=()=>{L=[blank()];$('bc').value=$('bn2').value='';draw()};
+L=[blank()];draw();
 })();
 </script>
 <script>
-function screenTo(id){['home','pg','bg'].forEach(i=>$(i).hidden=i!=id);$('back').hidden=id=='home';$('hide').hidden=id=='home';$('ttl').textContent={home:'Suit Shop',pg:'Price Generator',bg:'Bill Generator'}[id];scrollTo(0,0)}
+function screenTo(id){['home','pg','bg'].forEach(i=>$(i).hidden=i!=id);$('back').hidden=id=='home';$('hide').hidden=id!='pg';$('ttl').textContent={home:'Suit Shop',pg:'Price Generator',bg:'Bill Generator'}[id];scrollTo(0,0)}
 $('goP').onclick=()=>screenTo('pg');$('goB').onclick=()=>screenTo('bg');$('back').onclick=()=>screenTo('home');screenTo('home');
 </script>
