@@ -95,19 +95,30 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 .wc{display:grid;gap:10px}.wc .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #slr tr,.tbw tr.cl{cursor:pointer}
 @media(max-width:360px){.pv b{font-size:16px}}
+#ig textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:var(--in);resize:vertical}.bk{display:grid;gap:10px}.bk .sst{text-align:left}#ibl{display:grid;gap:6px;text-align:left;font-size:14px}#ibl b{font-size:18px;letter-spacing:.04em}.itm.dn{opacity:.7}
 </style>
 <div id="ig" class="scr" hidden>
 <div class="tabs" id="itabs"><button type="button" data-t="ia" aria-pressed="true">Add</button><button type="button" data-t="ic" aria-pressed="false">Check</button><button type="button" data-t="is" aria-pressed="false">Stock</button><button type="button" data-t="iwp" aria-pressed="false">Wholesalers</button></div>
 <p id="ist" class="sst" aria-live="polite"></p>
 <div id="ia" class="box bl">
+<label class="row sw2">Bulk add (whole bill)<input type="checkbox" id="ibk" role="switch"></label>
 <label class="fl">Wholesaler<select id="iw"></select></label>
 <p id="iwh" class="sst" hidden>Add a wholesaler first in the Wholesalers tab.</p>
-<label class="fl">Cost price CP per piece (₹)<input id="icp" type="number" inputmode="numeric" placeholder="0"></label>
-<div class="qty"><span>Quantity</span><div><button type="button" id="iqm" aria-label="Decrease quantity">−</button><input id="iqn" type="number" inputmode="numeric" value="4" aria-label="Quantity"><button type="button" id="iqp" aria-label="Increase quantity">+</button></div></div>
-<div class="pair"><label class="fl">Purchase date<input id="idt" type="date"></label><label class="fl">Note (size, colour)<input id="ino" maxlength="60" placeholder="optional"></label></div>
-<div class="pv" id="ipv"><span>Tag price<b id="ipt">–</b></span><span>Selling<b id="ips">–</b></span><span>Secret code<b id="ipc">–</b></span></div>
+<label class="fl sg">Cost price CP per piece (₹)<input id="icp" type="number" inputmode="numeric" placeholder="0"></label>
+<div class="qty sg"><span>Quantity</span><div><button type="button" id="iqm" aria-label="Decrease quantity">−</button><input id="iqn" type="number" inputmode="numeric" value="4" aria-label="Quantity"><button type="button" id="iqp" aria-label="Increase quantity">+</button></div></div>
+<div class="pair"><label class="fl">Purchase date<input id="idt" type="date"></label><label class="fl sg">Note (size, colour)<input id="ino" maxlength="60" placeholder="optional"></label></div>
+<div class="pv sg" id="ipv"><span>Tag price<b id="ipt">–</b></span><span>Selling<b id="ips">–</b></span><span>Secret code<b id="ipc">–</b></span></div>
 <p id="iam" class="sst" aria-live="polite"></p>
-<button type="button" class="wa" id="isv">Save stock and get code</button>
+<button type="button" class="wa sg" id="isv">Save stock and get code</button>
+<div id="ibk2" class="bl" hidden>
+<label class="fl">Paste lines from the bill (CP, quantity, note)<textarea id="ibp" rows="4" placeholder="700 4 Red&#10;1250 4 Blue L&#10;950"></textarea></label>
+<button type="button" id="ibpa">Add these lines as rows</button>
+<div id="ibrows" class="bl"></div>
+<button type="button" id="ibadd">+ Add row</button>
+<p id="ibm" class="sst" aria-live="polite"></p>
+<button type="button" class="wa" id="ibsv">Save all and get codes</button>
+<div id="ibres" class="res" hidden><small>Stock codes</small><div id="ibl"></div><button type="button" id="ibcp">Copy list</button><button type="button" id="ibnw">New bill</button></div>
+</div>
 <div id="iar" class="res" hidden><small>Stock code</small><b id="iac"></b><span id="ias"></span><button type="button" id="ian">Add another design</button></div>
 </div>
 <div id="ic" class="box bl" hidden>
@@ -2818,6 +2829,35 @@ if(!need()){m.textContent=g('ist').textContent;return}
 g('wfs').disabled=true;m.textContent='Saving…';
 try{const r=await SD.api({action:'wh_save',wh:{no,name,phone:g('wfp').value.trim(),city:g('wfc').value.trim()}});SD.setWhs(r.wholesalers);SD.setLots(SD.lots().map(l=>l.wh==no?{...l,whName:name}:l));clearForm();m.textContent='Saved ✓';renderWh();fillWh()}
 catch(e){m.textContent='Not saved: '+e.message}g('wfs').disabled=false};
+// ---- Bulk add
+let rows=[],bulkOn=false;
+const newRow=(cp,qty,note)=>({cp:cp||'',qty:qty||4,note:note||'',rid:null,key:'',done:null});
+function setBulk(on){bulkOn=on;document.querySelectorAll('#ia .sg').forEach(e=>e.hidden=on);g('ibk2').hidden=!on;if(on){g('iar').hidden=true;if(!rows.length)rows=[newRow()];drawRows()}else g('isv').hidden=!g('iar').hidden}
+g('ibk').onchange=()=>setBulk(g('ibk').checked);
+function drawRows(){g('ibrows').replaceChildren(...rows.map((r,n)=>{const c=el('div',null,'itm bk'+(r.done?' dn':'')),pr=el('small'),upd=()=>{const p=num(r.cp)>0?prices(num(r.cp)):null;pr.textContent=r.done?'Code '+r.done.code+' · Tag '+rs(r.done.tag)+' · Selling '+rs(r.done.sell):p?'Tag '+rs(p.tag)+' · Selling '+rs(p.sell)+' · Secret '+p.code:''};
+const mk=(lab,val,type,key,cb)=>{const l=el('label',lab,'fl'),i=el('input');i.type=type;if(type=='number')i.inputMode='numeric';i.value=val;i.disabled=!!r.done;i.oninput=()=>{r[key]=i.value;if(key!='note')upd();if(cb)cb()};l.append(i);return l};
+const p2=el('div',null,'pair');p2.append(mk('CP (₹)',r.cp,'number','cp'),mk('Quantity',r.qty,'number','qty'));
+const top=el('div',null,'hd');top.append(el('strong','Item '+(n+1)));if(!r.done){const x=el('button','✕');x.type='button';x.setAttribute('aria-label','Remove row '+(n+1));x.onclick=()=>{rows.splice(n,1);if(!rows.length)rows.push(newRow());drawRows()};top.append(x)}
+c.append(top,p2,mk('Note (size, colour)',r.note,'text','note'),pr);upd();return c}))}
+g('ibadd').onclick=()=>{rows.push(newRow());drawRows();const l=g('ibrows').lastElementChild;if(l)l.querySelector('input').focus()};
+g('ibpa').onclick=()=>{const add=[];g('ibp').value.split('\n').forEach(line=>{const m=line.trim().match(/^(\d+)(?:\s+(\d+))?\s*(.*)$/);if(m)add.push(newRow(m[1],m[2]||4,m[3]))});
+if(!add.length){g('ibm').textContent='No valid lines. Start each line with the CP number.';return}
+rows=rows.filter(r=>r.cp||r.done).concat(add);g('ibp').value='';g('ibm').textContent=add.length+' row(s) added. Check them, then save.';drawRows()};
+g('ibsv').onclick=async()=>{const m=g('ibm'),wh=g('iw').value;
+if(!wh){m.textContent='Choose a wholesaler (add one in the Wholesalers tab).';return}
+const todo=rows.filter(r=>!r.done&&(r.cp||r.note));if(!todo.length&&!rows.some(r=>r.done)){m.textContent='Enter at least one row.';return}
+if(todo.some(r=>!(num(r.cp)>0))){m.textContent='Every row needs a cost price.';return}
+if(!need()){m.textContent=g('ist').textContent;return}
+g('ibsv').disabled=true;let n=0;
+for(const r of todo){const cp=num(r.cp),p=prices(cp),lot={date:g('idt').value||today(),wh,whName:whName(wh),cp,qty:Math.max(1,num(r.qty)||1),tag:p.tag,sell:p.sell,note:(r.note||'').trim()},key=JSON.stringify(lot);
+if(!r.rid||r.key!=key){r.key=key;r.rid='r'+Date.now()+Math.random().toString(36).slice(2,8)}
+m.textContent='Saving '+(n+1)+' of '+todo.length+'…';
+try{const x=await SD.api({action:'inv_add',rid:r.rid,lot});const l=x.lot;SD.setLots(SD.lots().filter(q=>q.code!=l.code).concat([l]));r.done=l;n++}
+catch(e){m.textContent=n+' saved. Stopped at item '+(rows.indexOf(r)+1)+': '+(e.name=='AbortError'?'timed out':e.message)+'. Tap Save again to continue (no duplicates).';drawRows();g('ibsv').disabled=false;return}}
+m.textContent='';drawRows();showRes();g('ibsv').disabled=false};
+function showRes(){const d=rows.filter(r=>r.done).map(r=>r.done);g('ibl').replaceChildren(...d.map(l=>{const x=el('div');const b=el('b',String(l.code));x.append(b,document.createTextNode(' · ×'+l.qty+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Sell '+rs(l.sell)+(l.note?' · '+l.note:'')));return x}));g('ibres').hidden=false;g('ibres').classList.add('pop');g('ibres').scrollIntoView({block:'center'})}
+g('ibcp').onclick=async()=>{const t=rows.filter(r=>r.done).map(r=>{const l=r.done;return l.code+'\tx'+l.qty+'\tCP '+l.cp+'\tTag '+l.tag+'\tSell '+l.sell+(l.note?'\t'+l.note:'')}).join('\n');try{await navigator.clipboard.writeText(t);g('ibcp').textContent='Copied ✓'}catch(e){g('ibcp').textContent='Copy not allowed here'}};
+g('ibnw').onclick=()=>{rows=[newRow()];g('ibres').hidden=true;g('ibcp').textContent='Copy list';g('ibm').textContent='';drawRows()};
 clearForm();fillWh();preview();
 })();
 </script>
