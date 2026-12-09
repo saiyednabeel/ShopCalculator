@@ -97,7 +97,7 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 .wc{display:grid;gap:10px}.wc .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #slr tr,.tbw tr.cl{cursor:pointer}
 @media(max-width:360px){.pv b{font-size:16px}}
-#ig textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:var(--in);resize:vertical}.bk{display:grid;gap:10px}.bk .sst{text-align:left}#ibl{display:grid;gap:6px;text-align:left;font-size:14px}#ibl b{font-size:18px;letter-spacing:.04em}.itm.dn{opacity:.7}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);justify-content:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}#gch text{fill:var(--mut);font-size:10px;font-family:inherit}#gch .hit{cursor:pointer}#bar{position:sticky;bottom:0;z-index:5;display:grid;gap:10px;background:var(--card);padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));margin-top:4px;border-radius:0 0 18px 18px}#bar .row{padding:2px}#dnb{background:var(--ac);color:var(--on);font-weight:700;min-height:52px}details>summary{color:var(--mut);font-size:14px;min-height:36px;display:flex;align-items:center}.itm details{display:grid;gap:14px}.itm details[open]>summary{margin-bottom:6px}.bl .tpc button.q{font-size:13px;flex:1 1 0;padding:0 4px;min-width:0}.tpc{display:flex;flex-wrap:wrap;gap:10px}.bl .tpc button{width:auto;flex:1 1 auto;padding:0 10px;font-weight:600;font-size:14px}.tpc button[aria-pressed=true]{background:var(--ac);color:var(--on)}#rg input[type=date]{min-width:0;max-width:100%;width:100%;-webkit-appearance:none;appearance:none;text-align:left;padding-inline:14px}
+#ig textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:var(--in);resize:vertical}.bk{display:grid;gap:10px}.bk .sst{text-align:left}#ibl{display:grid;gap:6px;text-align:left;font-size:14px}#ibl b{font-size:18px;letter-spacing:.04em}.itm.dn{opacity:.7}.pth{width:64px;height:64px;object-fit:cover;border-radius:12px;display:block}.pth.sm{width:40px;height:40px;border-radius:8px}.pfull{width:100%;max-height:340px;object-fit:contain;border-radius:14px;background:var(--bg)}.ph{display:flex;align-items:center;gap:12px}.ph button{flex:1}.ph .pth{flex:none}#llr tr.sel{outline:2px solid var(--ac);outline-offset:-2px}#llr td small{display:block;color:var(--mut)}.bal-red{color:#c62828}#wtot{display:flex;justify-content:space-between;align-items:center}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);justify-content:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}#gch text{fill:var(--mut);font-size:10px;font-family:inherit}#gch .hit{cursor:pointer}#bar{position:sticky;bottom:0;z-index:5;display:grid;gap:10px;background:var(--card);padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));margin-top:4px;border-radius:0 0 18px 18px}#bar .row{padding:2px}#dnb{background:var(--ac);color:var(--on);font-weight:700;min-height:52px}details>summary{color:var(--mut);font-size:14px;min-height:36px;display:flex;align-items:center}.itm details{display:grid;gap:14px}.itm details[open]>summary{margin-bottom:6px}.bl .tpc button.q{font-size:13px;flex:1 1 0;padding:0 4px;min-width:0}.tpc{display:flex;flex-wrap:wrap;gap:10px}.bl .tpc button{width:auto;flex:1 1 auto;padding:0 10px;font-weight:600;font-size:14px}.tpc button[aria-pressed=true]{background:var(--ac);color:var(--on)}#rg input[type=date]{min-width:0;max-width:100%;width:100%;-webkit-appearance:none;appearance:none;text-align:left;padding-inline:14px}
 </style>
 <div id="ig" class="scr" hidden>
 <div class="tabs" id="itabs"><button type="button" data-t="ia" aria-pressed="true">Add</button><button type="button" data-t="ic" aria-pressed="false">Check</button><button type="button" data-t="is" aria-pressed="false">Stock</button><button type="button" data-t="iwp" aria-pressed="false">Wholesalers</button></div>
@@ -109,6 +109,9 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 <label class="fl sg">Cost price CP per piece (₹)<input id="icp" type="number" inputmode="numeric" placeholder="0"></label>
 <div class="qty sg"><span>Quantity</span><div><button type="button" id="iqm" aria-label="Decrease quantity">−</button><input id="iqn" type="number" inputmode="numeric" value="4" aria-label="Quantity"><button type="button" id="iqp" aria-label="Increase quantity">+</button></div></div>
 <div class="pair"><label class="fl">Purchase date<input id="idt" type="date"></label><label class="fl sg">Name (design, size, colour)<input id="ino" maxlength="60" placeholder="optional"></label></div>
+<div class="pair"><label class="fl">Bill total ₹ (optional)<input id="ibt" type="number" inputmode="numeric" placeholder="auto"></label><label class="fl">Bill no (optional)<input id="ibn" maxlength="30"></label></div>
+<label class="row sw2">Already in khata (old stock)<input type="checkbox" id="iok" role="switch"></label>
+<div class="ph sg"><button type="button" id="iph">Add photo (optional)</button><img id="iphv" class="pth" alt="Chosen photo (tap to remove)" hidden><input type="file" id="iphf" accept="image/*" hidden></div>
 <div class="pv sg" id="ipv"><span>Tag price<b id="ipt">–</b></span><span>Selling<b id="ips">–</b></span><span>Secret code<b id="ipc">–</b></span></div>
 <p id="iam" class="sst" aria-live="polite"></p>
 <button type="button" class="wa sg" id="isv">Save stock and get code</button>
@@ -134,7 +137,21 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 <button type="button" id="irf">Refresh from Google Sheet</button></div>
 <div class="tiles"><div class="box"><span>Lots</span><b id="stl">0</b></div><div class="box"><span>Pieces left</span><b id="stp">0</b></div><div class="box"><span>Value at cost</span><b id="stv">₹0</b></div></div>
 <div class="box"><strong>By wholesaler</strong><div class="tbw"><table class="itb"><thead><tr><th>Wholesaler<th class="n">Lots<th class="n">Left<th class="n">Value</tr></thead><tbody id="swr"></tbody></table></div></div>
-<div class="box"><strong>All lots</strong><div class="tbw"><table class="itb"><thead><tr><th>Code<th>Name<th>Wholesaler<th class="n">Left<th class="n">CP</tr></thead><tbody id="slr"></tbody></table></div><p id="sle" class="empty" hidden>No stock found.</p><small>Tap a row to see full details.</small></div>
+<div class="box"><strong>All lots</strong><div class="tbw"><table class="itb"><thead><tr><th><th>Code<th>Name<th>Wholesaler<th class="n">Left<th class="n">CP</tr></thead><tbody id="slr"></tbody></table></div><p id="sle" class="empty" hidden>No stock found.</p><small>Tap a row to see full details.</small></div>
+</div>
+<div id="ilp" class="bl" hidden>
+<button type="button" id="lbk">← Wholesalers</button>
+<div class="res"><small id="lnm"></small><small id="lbs"></small><b id="lbv">₹0</b><span id="lag"></span></div>
+<div class="tpc"><button type="button" id="lpay">Payment diya</button><button type="button" id="lcr">Maal wapas</button><button type="button" id="lop">Purana baaki</button></div>
+<div id="lfm" class="box bl" hidden><strong id="lft"></strong>
+<div class="pair"><label class="fl">Amount (₹)<input id="lam" type="number" inputmode="numeric"></label><label class="fl">Date<input id="ldt" type="date"></label></div>
+<label class="fl" id="lmw">Paid by<select id="lmd"><option>Cash</option><option>UPI</option><option>Bank</option><option>Cheque</option></select></label>
+<label class="row sw2" id="ladw">Advance (I paid extra)<input type="checkbox" id="ladv" role="switch"></label>
+<label class="fl">Note (optional)<input id="lno" maxlength="60"></label>
+<p id="lms" class="sst" aria-live="polite"></p>
+<div class="pair"><button type="button" class="wa" id="lsv">Save</button><button type="button" id="lcn">Cancel</button></div></div>
+<button type="button" id="lwa">Send statement on WhatsApp</button>
+<div class="box"><strong>Khata</strong><div class="tbw"><table class="itb"><thead><tr><th>Date<th>Entry<th class="n">Amount<th class="n">Baaki</tr></thead><tbody id="llr"></tbody></table></div><p id="lle" class="empty" hidden>No entries yet.</p><small id="lhn">Tap a row, then tap again to delete it.</small></div>
 </div>
 <div id="iwp" class="bl" hidden>
 <div class="box bl"><strong id="wft">Add wholesaler</strong>
@@ -142,6 +159,7 @@ small{color:var(--mut);display:block}.private .secret{display:none!important}
 <label class="fl">Name<input id="wfa"></label><label class="fl">Phone<input id="wfp" type="tel" inputmode="numeric"></label>
 <p id="wfm" class="sst" aria-live="polite"></p>
 <button type="button" class="wa" id="wfs">Save wholesaler</button></div>
+<div class="box" id="wtot" hidden><span>Total baaki dena</span> <b id="wtv"></b></div>
 <div id="wfl" class="bl"></div>
 </div>
 </div>
@@ -190,12 +208,12 @@ function el(t,cls,text){const e=document.createElement(t);if(cls)e.className=cls
 function btn(text,label,fn){const b=el('button','',text);b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b}
 function field(i,n,key,text){const l=el('label','fl',text),x=el('input');x.type='number';x.inputMode='numeric';x.id=key+n;x.value=i[key];x.oninput=()=>{i[key]=x.value;if(i.fx)i.m=i.s;if(i.uq&&(i.fx||key=='m'))i.uq();sum()};l.append(x);return l}
 function stepper(i,n){const q=el('div','qty'),d=el('div'),v=el('b','',String(i.q));const ch=k=>{i.q=Math.max(1,i.q+k);v.textContent=i.q;sum()};d.append(btn('−','Decrease quantity of item '+n,()=>ch(-1)),v,btn('+','Increase quantity of item '+n,()=>ch(1)));q.append(el('span','','Quantity'),d);return q}
-function codeBox(i,n){const w=el('div','bl'),l=el('label','fl','Stock code (optional)'),x=el('input'),inf=el('small','');x.type='text';x.inputMode='numeric';x.maxLength=5;x.placeholder='5-digit code';x.id='code'+n;x.value=i.code||'';x.autocomplete='off';
-const info=fill=>{const v=i.code;inf.textContent='';if(!v||v.length<5)return;const lot=window.SD&&SD.lot(v);if(!lot){inf.textContent='Code not found. Open Inventory to refresh if it was added on another phone.';return}
+function codeBox(i,n){const w=el('div','bl'),l=el('label','fl','Stock code (optional)'),x=el('input'),inf=el('small',''),pim=el('img','pth');pim.hidden=true;pim.alt='';x.type='text';x.inputMode='numeric';x.maxLength=5;x.placeholder='5-digit code';x.id='code'+n;x.value=i.code||'';x.autocomplete='off';
+const info=fill=>{const v=i.code;inf.textContent='';pim.hidden=true;if(!v||v.length<5)return;const lot=window.SD&&SD.lot(v);if(!lot){inf.textContent='Code not found. Open Inventory to refresh if it was added on another phone.';return}
 if(fill&&!i.fx){i.m=String(lot.tag);i.s=String(lot.sell);const a=$('m'+n),b=$('s'+n);if(a)a.value=i.m;if(b)b.value=i.s}
 if(fill&&i.fx){i.cp=String(lot.cp);const a=$('cp'+n);if(a)a.value=i.cp}
-inf.textContent=(lot.whName||'Lot')+' · CP ₹'+lot.cp+' · '+SD.left(v,SD.curId())+' left'+(fill&&!i.fx?' · prices filled':'')};
-x.oninput=()=>{x.value=x.value.replace(/\D/g,'');i.code=x.value;info(true);if(i.uq)i.uq();sum()};l.append(x);w.append(l,inf);info(false);return w}
+inf.textContent=(lot.whName||'Lot')+' · CP ₹'+lot.cp+' · '+SD.left(v,SD.curId())+' left'+(fill&&!i.fx?' · prices filled':'');if(lot.ph&&window.PH)PH.get(lot,'t').then(d=>{if(i.code==v){pim.src=d;pim.hidden=false}}).catch(()=>{})};
+x.oninput=()=>{x.value=x.value.replace(/\D/g,'');i.code=x.value;info(true);if(i.uq)i.uq();sum()};l.append(x);w.append(l,pim,inf);info(false);return w}
 function stockWarn(list){const g={};list.forEach(i=>{if(i.code&&!i.ret)g[i.code]=(g[i.code]||0)+i.q});for(const c in g){const left=SD.left(c,SD.curId());if(g[c]>left)return 'Only '+Math.max(0,left)+' left in stock for code '+c+', but this bill has '+g[c]+'.'}return ''}
 function typeBox(i){const w=el('div','bl'),l=el('label','fl',''),x=el('input'),c=el('div','tpc');x.type='text';x.maxLength=30;x.placeholder='What is sold: tap above or type';x.setAttribute('aria-label','What is sold');x.value=i.type||'';
 const paint=()=>[...c.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent==i.type)));x.oninput=()=>{i.type=x.value.trim();paint()};
@@ -2688,9 +2706,10 @@ const L=k=>{try{return localStorage[k]||''}catch(e){return ''}},S=(k,v)=>{try{lo
 try{db=JSON.parse(L('sales')||'[]')}catch(e){okStore=false}
 try{q=JSON.parse(L('gsQ')||'[]')}catch(e){q=[]}
 url=L('gsUrl');sk=L('gsKey');
-let whs=[],lots=[];try{whs=JSON.parse(L('whs')||'[]');lots=JSON.parse(L('inv')||'[]')}catch(e){}
+let whs=[],lots=[],led=[],lq=[];try{whs=JSON.parse(L('whs')||'[]');lots=JSON.parse(L('inv')||'[]');led=JSON.parse(L('led')||'[]');lq=JSON.parse(L('ledQ')||'[]')}catch(e){}
+const saveLed=()=>{S('led',JSON.stringify(led));S('ledQ',JSON.stringify(lq))};
 const soldOf=(c,ex)=>db.reduce((t,b)=>b.id==ex?t:t+b.items.reduce((u,i)=>i.code==c?u+i.q:u,0),0);
-window.SD={lot:c=>{const l=lots.find(x=>String(x.code)==String(c));if(!l)return null;const so=soldOf(l.code);return{...l,sold:so,left:l.qty-so}},left:(c,ex)=>{const l=lots.find(x=>String(x.code)==String(c));return l?l.qty-soldOf(c,ex):0},curId:()=>curId,whs:()=>whs,lots:()=>lots,setWhs:v=>{whs=v;S('whs',JSON.stringify(v))},setLots:v=>{lots=v;S('inv',JSON.stringify(v))},ready:()=>!!(url&&sk),api:b=>api(b),flush:()=>flush()};
+window.SD={led:()=>led,addLed:e=>{led=led.filter(x=>x.id!=e.id).concat([e]);lq=lq.filter(o=>!(o.o=='add'&&o.e.id==e.id)).concat([{o:'add',e}]);saveLed();flush()},delLed:id=>{const had=lq.some(o=>o.o=='add'&&o.e.id==id);led=led.filter(x=>x.id!=id);lq=lq.filter(o=>!(o.o=='add'&&o.e.id==id));if(!had)lq.push({o:'del',id});saveLed();flush()},lot:c=>{const l=lots.find(x=>String(x.code)==String(c));if(!l)return null;const so=soldOf(l.code);return{...l,sold:so,left:l.qty-so}},left:(c,ex)=>{const l=lots.find(x=>String(x.code)==String(c));return l?l.qty-soldOf(c,ex):0},curId:()=>curId,whs:()=>whs,lots:()=>lots,setWhs:v=>{whs=v;S('whs',JSON.stringify(v))},setLots:v=>{lots=v;S('inv',JSON.stringify(v))},ready:()=>!!(url&&sk),api:b=>api(b),flush:()=>flush()};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function persist(){okStore=S('sales',JSON.stringify(db));return okStore}
 const rup=n=>(n<0?'−':'')+'₹'+Math.abs(n),pad=n=>String(n).padStart(2,'0'),dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},hm=t=>pad(new Date(t).getHours())+':'+pad(new Date(t).getMinutes()),qty=b=>b.items.reduce((t,i)=>t+i.q,0),today=()=>dk(Date.now());
@@ -2700,8 +2719,10 @@ function status(t){['sst','sst2','ist'].forEach(i=>{const e=g(i);if(e)e.textCont
 async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(url,{method:'POST',body:JSON.stringify({key:sk,...body}),signal:c.signal});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sync failed');return j}finally{clearTimeout(t)}}
 async function flush(){if(!url||!sk){status('Not connected to Google Sheet. Bills are saved on this phone only.');return}if(busy)return;busy=true;status('Syncing…');let ok=false;
 try{while(q.length){const op=q[0];await api(op.t=='save'?{action:'save',bill:wire(op.bill)}:{action:'delete',id:op.id});q.shift();setQ()}
+while(lq.length){const op=lq[0];await api(op.o=='add'?{action:'led_add',e:op.e}:{action:'led_delete',id:op.id});lq.shift();saveLed()}
 let r;try{r=await api({action:'all'})}catch(e){if(/Unknown action/.test(e.message))r=await api({action:'list'});else throw e}
 if(r.wholesalers){whs=r.wholesalers;lots=r.inventory||[];S('whs',JSON.stringify(whs));S('inv',JSON.stringify(lots))}
+if(r.ledger){led=r.ledger;lq.forEach(o=>{led=led.filter(x=>x.id!=(o.o=='add'?o.e.id:o.id));if(o.o=='add')led.push(o.e)});saveLed()}
 const m=new Map(r.bills.map(b=>[String(b.id),b]));q.forEach(op=>op.t=='save'?m.set(String(op.id),op.bill):m.delete(String(op.id)));db=[...m.values()];persist();ok=true;
 status('Synced ✓ '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' · '+db.length+' bills in total');if(!g('rg').hidden)render();if(window.onInv)window.onInv()}
 catch(e){status((q.length?q.length+' change(s) waiting to upload. ':'')+(navigator.onLine?'Could not reach Google Sheet: '+(e.name=='AbortError'?'timed out':e.message):'No internet. Will upload when back online.'))}
@@ -2799,11 +2820,26 @@ const say=t=>{g('ist').textContent=t};
 function prices(c){const keep=g('cp').value;g('cp').value=c;go();const r={tag:num(g('tag').textContent),sell:num(g('sp').textContent),code:g('code').textContent};g('cp').value=keep;go();return r}
 const whName=no=>{const w=SD.whs().find(x=>x.no==no);return w?w.name:''};
 const whLabel=w=>w.no+' · '+w.name+(w.city?' ('+w.city+')':'');
-function tab(t){document.querySelectorAll('#itabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));['ia','ic','is','iwp'].forEach(i=>g(i).hidden=i!=t);if(t=='is')renderStock();if(t=='iwp')renderWh();if(t=='ia')fillWh()}
+function tab(t){document.querySelectorAll('#itabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==(t=='ilp'?'iwp':t)));['ia','ic','is','iwp','ilp'].forEach(i=>g(i).hidden=i!=t);if(t=='is')renderStock();if(t=='iwp')renderWh();if(t=='ia')fillWh();if(t=='ilp')renderLed()}
 document.querySelectorAll('#itabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 g('goI').onclick=()=>{screenTo('ig');g('idt').value=g('idt').value||today();tab('ia');SD.flush()};
-window.onInv=()=>{if(g('ig').hidden)return;fillWh();if(!g('is').hidden)renderStock();if(!g('iwp').hidden)renderWh();if(!g('ic').hidden&&g('ick').value.length==5)showLot(g('ick').value)};
+window.onInv=()=>{if(g('ig').hidden)return;fillWh();if(!g('is').hidden)renderStock();if(!g('iwp').hidden)renderWh();if(!g('ilp').hidden)renderLed();if(!g('ic').hidden&&g('ick').value.length==5)showLot(g('ick').value)};
 function need(){if(!SD.ready()){say('Connect Google Sheet first: Sales Records → Google Sheet sync.');return false}if(!navigator.onLine){say('No internet. This step needs internet.');return false}return true}
+// ---- Photos
+function shrink(file,max,q){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Could not read this photo'))};im.src=u})}
+async function prep(file){return{full:await shrink(file,900,.72),thumb:await shrink(file,160,.7)}}
+const phMem={};let phBusy=0;const phWait=[];
+function phRun(){while(phBusy<2&&phWait.length){const f=phWait.shift();phBusy++;f().finally(()=>{phBusy--;phRun()})}}
+async function photo(l,size){const k=size+l.code+'_'+l.ph;if(phMem[k])return phMem[k];if(size=='t'){const c=L('pht'+k);if(c){phMem[k]=c;return c}}
+const r=await new Promise((ok,no)=>{phWait.push(()=>SD.api({action:'photo_get',code:String(l.code),size}).then(ok,no));phRun()});phMem[k]=r.data;if(size=='t'){try{localStorage['pht'+k]=r.data}catch(e){}}return r.data}
+window.PH={get:photo};
+async function upPhoto(l,p){const r=await SD.api({action:'photo_put',code:String(l.code),full:p.full,thumb:p.thumb});l.ph=r.ph;SD.setLots(SD.lots().map(x=>x.code==l.code?{...x,ph:r.ph}:x));phMem['f'+l.code+'_'+r.ph]=p.full;phMem['t'+l.code+'_'+r.ph]=p.thumb}
+function thumbTd(l){const td=el('td');if(l.ph){const im=el('img');im.className='pth sm';im.alt='';td.append(im);photo(l,'t').then(d=>{im.src=d}).catch(()=>{})}return td}
+function pickPhoto(cb){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(f.files[0]){try{cb(await prep(f.files[0]))}catch(e){say(e.message)}}};f.click()}
+let curPhoto=null;
+g('iph').onclick=()=>g('iphf').click();
+g('iphf').onchange=async()=>{const f=g('iphf').files[0];if(!f)return;try{curPhoto=await prep(f);g('iphv').src=curPhoto.thumb;g('iphv').hidden=false;g('iph').textContent='Change photo'}catch(e){g('iam').textContent=e.message}g('iphf').value=''};
+g('iphv').onclick=()=>{curPhoto=null;g('iphv').hidden=true;g('iph').textContent='Add photo (optional)'};
 // ---- Add stock
 function fillWh(){const sel=g('iw'),keep=sel.value||L('lastWh'),w=SD.whs();sel.replaceChildren(...w.map(x=>{const o=el('option',whLabel(x));o.value=x.no;return o}));if(w.some(x=>x.no==keep))sel.value=keep;g('iwh').hidden=w.length>0;
 const f=g('sfw'),k2=f.value;f.replaceChildren(...[['','All'],...w.map(x=>[x.no,whLabel(x)])].map(([v,t])=>{const o=el('option',t);o.value=v;return o}));f.value=k2}
@@ -2820,11 +2856,11 @@ if(!need()){iam.textContent=g('ist').textContent;return}
 const p=prices(cp),lot={date:g('idt').value||today(),wh,whName:whName(wh),cp,qty:qn(),tag:p.tag,sell:p.sell,note:g('ino').value.trim()};
 const key=JSON.stringify(lot);if(key!=ridKey||!rid){ridKey=key;rid='r'+Date.now()+Math.random().toString(36).slice(2,8)}
 g('isv').disabled=true;iam.textContent='Saving…';
-try{const r=await SD.api({action:'inv_add',rid,lot});const l=r.lot,all=SD.lots().filter(x=>x.code!=l.code);all.push(l);SD.setLots(all);rid=null;ridKey='';
-iam.textContent='';g('iac').textContent=l.code;g('ias').textContent=l.qty+' pieces · '+l.whName+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Selling '+rs(l.sell);g('iar').hidden=false;g('iar').classList.add('pop');g('iar').scrollIntoView({block:'center'});g('isv').hidden=true}
+try{const r=await SD.api({action:'inv_add',rid,lot});const l=r.lot,all=SD.lots().filter(x=>x.code!=l.code);all.push(l);SD.setLots(all);const lid='P'+rid;rid=null;ridKey='';let kh=addPurchase([l],lid);if(curPhoto){try{await upPhoto(l,curPhoto);kh+=' · Photo saved'}catch(e){kh+=' · Photo NOT saved (open Check tab and tap Add photo)'}}
+iam.textContent='';g('iac').textContent=l.code;g('ias').textContent=l.qty+' pieces · '+l.whName+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Selling '+rs(l.sell)+kh;g('iar').hidden=false;g('iar').classList.add('pop');g('iar').scrollIntoView({block:'center'});g('isv').hidden=true}
 catch(e){iam.textContent='Not saved: '+(e.name=='AbortError'?'timed out':e.message)+'. Tap again to retry (it will not create a duplicate).'}
 g('isv').disabled=false};
-g('ian').onclick=()=>{g('iar').hidden=true;g('isv').hidden=false;g('icp').value='';g('iqn').value=4;g('ino').value='';preview();g('icp').focus()};
+g('ian').onclick=()=>{curPhoto=null;g('iphv').hidden=true;g('iph').textContent='Add photo (optional)';g('ibt').value=g('ibn').value='';g('iar').hidden=true;g('isv').hidden=false;g('icp').value='';g('iqn').value=4;g('ino').value='';preview();g('icp').focus()};
 // ---- Check
 function kv(k,v){const d=el('div',null,'kv');d.append(el('span',k),el('b',v));return d}
 function showLot(code){const box=g('icr'),m=g('icm');box.replaceChildren();m.textContent='';const l=SD.lot(code);
@@ -2841,7 +2877,11 @@ qc.append(mb,inp,pb);qd.append(el('span','Bought quantity'),qc);
 const ub=el('button','Update quantity'),db=el('button','Delete this lot');ub.type=db.type='button';
 ub.onclick=async()=>{if(!need())return;const n=num(inp.value);if(n<l.sold){say('Bought cannot be less than sold ('+l.sold+').');return}try{say('Saving…');const r=await SD.api({action:'inv_update',code:l.code,qty:n});SD.setLots(SD.lots().map(x=>x.code==l.code?r.lot:x));say('Updated ✓');showLot(code)}catch(e){say('Not saved: '+e.message)}};
 db.onclick=async()=>{if(db.dataset.s!='1'){db.dataset.s='1';db.textContent='Tap again to delete this lot'+(l.sold?' (bills keep their record)':'');return}if(!need())return;try{await SD.api({action:'inv_delete',code:l.code});SD.setLots(SD.lots().filter(x=>x.code!=l.code));say('Lot deleted.');showLot(code)}catch(e){say('Not deleted: '+e.message)}};
-ed.append(qd,ub,db);box.append(ed)}
+const pw=el('div',null,'bl');if(l.ph){const im=el('img');im.className='pfull';im.alt='Photo of '+l.code;im.hidden=true;pw.append(im);photo(l,'f').then(d=>{if(g('ick').value==String(code)){im.src=d;im.hidden=false}}).catch(()=>pw.append(el('small','Photo could not be loaded (needs internet).')))}
+const ab=el('button',l.ph?'Change photo':'Add photo'),rb=el('button','Remove photo');ab.type=rb.type='button';
+ab.onclick=()=>pickPhoto(async p=>{if(!need())return;try{say('Uploading photo…');await upPhoto(l,p);say('Photo saved ✓');showLot(code)}catch(e){say('Photo not saved: '+e.message)}});
+rb.onclick=async()=>{if(rb.dataset.s!='1'){rb.dataset.s='1';rb.textContent='Tap again to remove photo';return}if(!need())return;try{await SD.api({action:'photo_delete',code:String(l.code)});SD.setLots(SD.lots().map(x=>x.code==l.code?{...x,ph:0}:x));say('Photo removed.');showLot(code)}catch(e){say('Not removed: '+e.message)}};
+ed.append(qd,ub,ab);if(l.ph)ed.append(rb);ed.append(db);box.append(ed);box.prepend(pw)}
 g('ick').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length==5)showLot(e.target.value);else{g('icr').replaceChildren();g('icm').textContent=''}};
 // ---- Stock
 function renderStock(){const w=g('sfw').value,mo=g('sfm').value,inS=g('sfi').checked;
@@ -2851,7 +2891,7 @@ g('stl').textContent=t.lots;g('stp').textContent=t.left;g('stv').textContent=rs(
 const by={};base.forEach(l=>{(by[l.wh]=by[l.wh]||[]).push(l)});
 const rows=Object.keys(by).sort().map(k=>{const x=tot(by[k]),tr=el('tr',null,'cl');[k+' '+(whName(k)||by[k][0].whName||''),x.lots,x.left,rs(x.val)].forEach((v,i)=>tr.append(el('td',v,i>0?'n':'')));tr.onclick=()=>{g('sfw').value=k;renderStock()};return tr});
 g('swr').replaceChildren(...rows);
-g('slr').replaceChildren(...list.map(l=>{const tr=el('tr',null,'cl');[l.code,l.note||'–',l.wh+' '+(whName(l.wh)||l.whName||''),l.left+'/'+l.qty,rs(l.cp)].forEach((v,i)=>tr.append(el('td',v,i>2?'n':'')));tr.onclick=()=>{tab('ic');g('ick').value=l.code;showLot(l.code);scrollTo(0,0)};return tr}));
+g('slr').replaceChildren(...list.map(l=>{const tr=el('tr',null,'cl');tr.append(thumbTd(l));[l.code,l.note||'–',l.wh+' '+(whName(l.wh)||l.whName||''),l.left+'/'+l.qty,rs(l.cp)].forEach((v,i)=>tr.append(el('td',v,i>2?'n':'')));tr.onclick=()=>{tab('ic');g('ick').value=l.code;showLot(l.code);scrollTo(0,0)};return tr}));
 g('sle').hidden=list.length>0}
 ['sfw','sfm','sfi'].forEach(i=>g(i).onchange=renderStock);
 g('irf').onclick=()=>{if(!SD.ready())return say('Connect Google Sheet first.');SD.flush()};
@@ -2860,11 +2900,11 @@ let editNo='';
 function nextNo(){const used=new Set(SD.whs().map(x=>x.no));for(let i=1;i<100;i++)if(!used.has(pad(i)))return pad(i);return ''}
 function clearForm(){editNo='';g('wfn').value=nextNo();g('wfa').value=g('wfp').value=g('wfc').value='';g('wft').textContent='Add wholesaler';g('wfm').textContent=''}
 function renderWh(){const w=SD.whs().slice().sort((a,b)=>a.no.localeCompare(b.no));
-g('wfl').replaceChildren(...w.map(x=>{const c=el('div',null,'box wc'),n=SD.lots().filter(l=>l.wh==x.no).length;c.append(el('strong',x.no+' · '+x.name),el('small',[x.phone,x.city].filter(Boolean).join(' · ')+(n?' · '+n+' lots':'')));
+g('wfl').replaceChildren(...w.map(x=>{const c=el('div',null,'box wc'),n=SD.lots().filter(l=>l.wh==x.no).length;c.append(el('strong',x.no+' · '+x.name),el('small',[x.phone,x.city].filter(Boolean).join(' · ')+(n?' · '+n+' lots':'')),balLine(x.no));
 const b=el('div',null,'bt'),e=el('button','Edit'),d=el('button','Delete');e.type=d.type='button';
 e.onclick=()=>{editNo=x.no;g('wfn').value=x.no;g('wfa').value=x.name;g('wfp').value=x.phone;g('wfc').value=x.city;g('wft').textContent='Edit wholesaler '+x.no;scrollTo(0,0)};
-d.onclick=async()=>{if(d.dataset.s!='1'){d.dataset.s='1';d.textContent='Tap again to delete';return}if(!need())return;try{const r=await SD.api({action:'wh_delete',no:x.no});SD.setWhs(r.wholesalers);renderWh();fillWh()}catch(er){say('Not deleted: '+er.message)}};
-b.append(e,d);c.append(b);return c}));if(!editNo&&!g('wfn').value)g('wfn').value=nextNo()}
+d.onclick=async()=>{if(SD.led().some(z=>z.wh==x.no)){say('This wholesaler has khata entries, so it cannot be deleted. Remove the entries first.');return}if(d.dataset.s!='1'){d.dataset.s='1';d.textContent='Tap again to delete';return}if(!need())return;try{const r=await SD.api({action:'wh_delete',no:x.no});SD.setWhs(r.wholesalers);renderWh();fillWh()}catch(er){say('Not deleted: '+er.message)}};
+const kb=el('button','Khata (account)');kb.type='button';kb.style.gridColumn='1/-1';kb.onclick=()=>openLed(x.no);b.append(kb,e,d);c.append(b);return c}));const tb=SD.whs().reduce((t,x)=>t+Math.max(0,bal(x.no)),0);g('wtot').hidden=!tb;g('wtv').textContent=rs(tb);if(!editNo&&!g('wfn').value)g('wfn').value=nextNo()}
 g('wfs').onclick=async()=>{const m=g('wfm'),no=g('wfn').value.replace(/\D/g,'').padStart(2,'0'),name=g('wfa').value.trim();
 if(!/^(0[1-9]|[1-9]\d)$/.test(no)){m.textContent='Number must be 01 to 99.';return}
 if(!name){m.textContent='Enter the wholesaler name.';return}
@@ -2882,7 +2922,8 @@ function drawRows(){g('ibrows').replaceChildren(...rows.map((r,n)=>{const c=el('
 const mk=(lab,val,type,key,cb)=>{const l=el('label',lab,'fl'),i=el('input');i.type=type;if(type=='number')i.inputMode='numeric';i.value=val;i.disabled=!!r.done;i.oninput=()=>{r[key]=i.value;if(key!='note')upd();if(cb)cb()};l.append(i);return l};
 const p2=el('div',null,'pair');p2.append(mk('CP (₹)',r.cp,'number','cp'),mk('Quantity',r.qty,'number','qty'));
 const top=el('div',null,'hd');top.append(el('strong','Item '+(n+1)));if(!r.done){const x=el('button','✕');x.type='button';x.setAttribute('aria-label','Remove row '+(n+1));x.onclick=()=>{rows.splice(n,1);if(!rows.length)rows.push(newRow());drawRows()};top.append(x)}
-c.append(top,p2,mk('Name (design, size, colour)',r.note,'text','note'),pr);upd();return c}))}
+const pc=el('div',null,'ph'),pb=el('button',r.photo?'Change photo':'Add photo (optional)'),pt=el('img',null,'pth');pb.type='button';pt.hidden=!r.photo;pt.alt='Chosen photo';if(r.photo)pt.src=r.photo.thumb;pb.disabled=!!r.phDone;pb.onclick=()=>pickPhoto(p=>{r.photo=p;pt.src=p.thumb;pt.hidden=false;pb.textContent='Change photo'});pc.append(pb,pt);
+c.append(top,p2,mk('Name (design, size, colour)',r.note,'text','note'),pc,pr);upd();return c}))}
 g('ibadd').onclick=()=>{rows.push(newRow());drawRows();const l=g('ibrows').lastElementChild;if(l)l.querySelector('input').focus()};
 g('ibpa').onclick=()=>{const add=[];g('ibp').value.split('\n').forEach(line=>{const m=line.trim().match(/^(\d+)(?:\s+(\d+))?\s*(.*)$/);if(m)add.push(newRow(m[1],m[2]||4,m[3]))});
 if(!add.length){g('ibm').textContent='No valid lines. Start each line with the CP number.';return}
@@ -2892,16 +2933,43 @@ if(!wh){m.textContent='Choose a wholesaler (add one in the Wholesalers tab).';re
 const todo=rows.filter(r=>!r.done&&(r.cp||r.note));if(!todo.length&&!rows.some(r=>r.done)){m.textContent='Enter at least one row.';return}
 if(todo.some(r=>!(num(r.cp)>0))){m.textContent='Every row needs a cost price.';return}
 if(!need()){m.textContent=g('ist').textContent;return}
-g('ibsv').disabled=true;let n=0;
+if(!bulkLid)bulkLid='P'+Date.now()+Math.random().toString(36).slice(2,6);g('ibsv').disabled=true;let n=0;
 for(const r of todo){const cp=num(r.cp),p=prices(cp),lot={date:g('idt').value||today(),wh,whName:whName(wh),cp,qty:Math.max(1,num(r.qty)||1),tag:p.tag,sell:p.sell,note:(r.note||'').trim()},key=JSON.stringify(lot);
 if(!r.rid||r.key!=key){r.key=key;r.rid='r'+Date.now()+Math.random().toString(36).slice(2,8)}
 m.textContent='Saving '+(n+1)+' of '+todo.length+'…';
 try{const x=await SD.api({action:'inv_add',rid:r.rid,lot});const l=x.lot;SD.setLots(SD.lots().filter(q=>q.code!=l.code).concat([l]));r.done=l;n++}
 catch(e){m.textContent=n+' saved. Stopped at item '+(rows.indexOf(r)+1)+': '+(e.name=='AbortError'?'timed out':e.message)+'. Tap Save again to continue (no duplicates).';drawRows();g('ibsv').disabled=false;return}}
-m.textContent='';drawRows();showRes();g('ibsv').disabled=false};
-function showRes(){const d=rows.filter(r=>r.done).map(r=>r.done);g('ibl').replaceChildren(...d.map(l=>{const x=el('div');const b=el('b',String(l.code));x.append(b,document.createTextNode(' · ×'+l.qty+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Sell '+rs(l.sell)+(l.note?' · '+l.note:'')));return x}));g('ibres').hidden=false;g('ibres').classList.add('pop');g('ibres').scrollIntoView({block:'center'})}
+let pf=0,pn=0;for(const r of rows){if(r.photo&&r.done&&!r.phDone){m.textContent='Uploading photo '+(pn+pf+1)+'…';try{await upPhoto(r.done,r.photo);r.phDone=true;pn++}catch(e){pf++}}}
+m.textContent='';drawRows();showRes(addPurchase(rows.filter(r=>r.done).map(r=>r.done),bulkLid)+(pn?' · '+pn+' photo(s) saved':'')+(pf?' · '+pf+' photo(s) NOT saved (open Check tab and tap Add photo)':''));g('ibsv').disabled=false};
+let bulkLid='';
+function showRes(kh){const d=rows.filter(r=>r.done).map(r=>r.done);g('ibl').replaceChildren(...d.map(l=>{const x=el('div');const b=el('b',String(l.code));x.append(b,document.createTextNode(' · ×'+l.qty+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Sell '+rs(l.sell)+(l.note?' · '+l.note:'')));return x}));if(kh)g('ibl').append(el('div',kh.replace(/^ · /,'')));g('ibres').hidden=false;g('ibres').classList.add('pop');g('ibres').scrollIntoView({block:'center'})}
 g('ibcp').onclick=async()=>{const t=rows.filter(r=>r.done).map(r=>{const l=r.done;return l.code+'\tx'+l.qty+'\tCP '+l.cp+'\tTag '+l.tag+'\tSell '+l.sell+(l.note?'\t'+l.note:'')}).join('\n');try{await navigator.clipboard.writeText(t);g('ibcp').textContent='Copied ✓'}catch(e){g('ibcp').textContent='Copy not allowed here'}};
-g('ibnw').onclick=()=>{rows=[newRow()];g('ibres').hidden=true;g('ibcp').textContent='Copy list';g('ibm').textContent='';drawRows()};
+g('ibnw').onclick=()=>{bulkLid='';g('ibt').value=g('ibn').value='';rows=[newRow()];g('ibres').hidden=true;g('ibcp').textContent='Copy list';g('ibm').textContent='';drawRows()};
+// ---- Khata
+const eff=e=>e.type=='purchase'?e.amt:e.type=='opening'?(e.adv?-e.amt:e.amt):-e.amt;
+const sorted=no=>SD.led().filter(e=>e.wh==no).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
+const bal=no=>sorted(no).reduce((t,e)=>t+eff(e),0);
+function age(no){const es=sorted(no);let out=0;es.forEach(e=>{if(eff(e)<0)out-=eff(e)});for(const e of es){const v=eff(e);if(v>0){if(out>=v)out-=v;else return Math.max(0,Math.floor((Date.now()-new Date(e.date+'T12:00:00'))/864e5))}}return null}
+function balLine(no){const es=sorted(no);if(!es.length)return el('small','No khata yet');const b=bal(no),a=age(no),x=el('small',b>0?'Baaki dena '+rs(b)+(a!=null?' · '+a+' days old':''):b<0?'Advance '+rs(-b):'Account clear');if(b>0&&a>30)x.className='bal-red';return x}
+function addPurchase(ls,lid){if(g('iok').checked||!ls.length)return '';const amt=num(g('ibt').value)||ls.reduce((t,l)=>t+l.cp*l.qty,0);if(!(amt>0))return '';
+SD.addLed({id:lid,date:ls[0].date,wh:ls[0].wh,whName:whName(ls[0].wh),type:'purchase',amt,bill:g('ibn').value.trim(),note:'',codes:ls.map(l=>l.code),ts:Date.now()});return ' · Khata +'+rs(amt)}
+let curWh='',ftype='',selE='';
+const dshort=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const LBL=e=>e.type=='purchase'?'Maal liya':e.type=='payment'?'Payment diya':e.type=='credit'?'Maal wapas':'Purana baaki'+(e.adv?' (advance)':'');
+function openLed(no){curWh=no;selE='';g('lfm').hidden=true;tab('ilp');scrollTo(0,0)}
+function renderLed(){const w=SD.whs().find(x=>x.no==curWh),b=bal(curWh),a=age(curWh);
+g('lnm').textContent=(w?w.no+' · '+w.name:curWh);g('lbs').textContent=b>0?'Baaki dena':b<0?'Advance (you paid extra)':'Account clear';g('lbv').textContent=rs(Math.abs(b));g('lag').textContent=b>0&&a!=null?'Oldest unpaid: '+a+' days':'';
+let run=0;const rows=sorted(curWh).map(e=>{run+=eff(e);return{e,run}}).reverse();
+g('llr').replaceChildren(...rows.map(({e,run})=>{const tr=el('tr',null,'cl'+(selE==e.id?' sel':'')),t2=el('td',LBL(e)),sub=[e.mode,e.bill&&'Bill '+e.bill,e.codes&&e.codes.length&&e.codes.length+' lots',e.note].filter(Boolean).join(' · ');if(sub)t2.append(el('small',sub));
+const v=eff(e);tr.append(el('td',dshort(e.date)),t2,el('td',(v>0?'+':'−')+rs(Math.abs(v)),'n'),el('td',(run<0?'−':'')+rs(Math.abs(run)),'n'));
+tr.onclick=()=>{if(selE==e.id){SD.delLed(e.id);selE='';g('lms').textContent='';renderLed();renderWh()}else{selE=e.id;g('lhn').textContent='Tap the highlighted row again to delete it.';renderLed()}};return tr}));g('lle').hidden=rows.length>0}
+function openForm(t){ftype=t;g('lft').textContent=t=='payment'?'Payment diya':t=='credit'?'Maal wapas (credit)':'Purana baaki';g('lmw').hidden=t!='payment';g('ladw').hidden=t!='opening';g('ladv').checked=false;g('lam').value='';g('lno').value='';g('ldt').value=today();g('lms').textContent='';g('lfm').hidden=false;g('lam').focus()}
+g('lpay').onclick=()=>openForm('payment');g('lcr').onclick=()=>openForm('credit');g('lop').onclick=()=>openForm('opening');g('lcn').onclick=()=>{g('lfm').hidden=true};g('lbk').onclick=()=>tab('iwp');
+g('lsv').onclick=()=>{const amt=num(g('lam').value);if(!(amt>0)){g('lms').textContent='Enter the amount.';return}
+const w=SD.whs().find(x=>x.no==curWh);SD.addLed({id:'L'+Date.now()+Math.random().toString(36).slice(2,6),date:g('ldt').value||today(),wh:curWh,whName:w?w.name:'',type:ftype,amt,adv:ftype=='opening'&&g('ladv').checked,mode:ftype=='payment'?g('lmd').value:'',note:g('lno').value.trim(),ts:Date.now()});g('lfm').hidden=true;renderLed();renderWh();say('Saved ✓')};
+g('lwa').onclick=()=>{const w=SD.whs().find(x=>x.no==curWh),es=sorted(curWh),b=bal(curWh);let run=0;const L=es.map(e=>{const v=eff(e);return dshort(e.date)+'  '+LBL(e)+'  '+(v>0?'+':'−')+rs(Math.abs(v))}).slice(-10);
+const t=['ZAM ZAM FASHION - Account statement',(w?w.name:curWh),new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),'----------',...L,'----------',b>0?'Baaki dena: '+rs(b):b<0?'Advance with you: '+rs(-b):'Account clear'].join('\n');
+const d=(w&&w.phone||'').replace(/\D/g,''),a=document.createElement('a');a.href='https://wa.me/'+(d.length==10?'91'+d:d)+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 clearForm();fillWh();preview();
 })();
 </script>
