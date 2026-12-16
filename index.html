@@ -2898,12 +2898,18 @@ const todo=rows.filter(r=>!r.done&&(r.cp||r.note));if(!todo.length&&!rows.some(r
 if(todo.some(r=>!(num(r.cp)>0))){m.textContent='Every row needs a cost price.';return}
 if(!need()){m.textContent=g('ist').textContent;return}
 if(!bulkLid)bulkLid='P'+Date.now()+Math.random().toString(36).slice(2,6);g('ibsv').disabled=true;let n=0;
-for(const r of todo){const cp=num(r.cp),p=prices(cp),lot={date:g('idt').value||today(),wh,whName:whName(wh),cp,qty:Math.max(1,num(r.qty)||1),tag:p.tag,sell:p.sell,note:(r.note||'').trim(),type:curType},key=JSON.stringify(lot);
-if(!r.rid||r.key!=key){r.key=key;r.rid='r'+Date.now()+Math.random().toString(36).slice(2,8)}
+const jobs=todo.map(r=>{const cp=num(r.cp),p=prices(cp),lot={date:g('idt').value||today(),wh,whName:whName(wh),cp,qty:Math.max(1,num(r.qty)||1),tag:p.tag,sell:p.sell,note:(r.note||'').trim(),type:curType},key=JSON.stringify(lot);
+if(!r.rid||r.key!=key){r.key=key;r.rid='r'+Date.now()+Math.random().toString(36).slice(2,8)}return{r,lot}});
+let fast=false;
+if(jobs.length){m.textContent='Saving '+jobs.length+' item(s)…';
+try{const x=await SD.api({action:'inv_add_many',lots:jobs.map(j=>({rid:j.r.rid,lot:j.lot}))});let all=SD.lots();x.lots.forEach((l,q)=>{all=all.filter(z=>z.code!=l.code);all.push(l);jobs[q].r.done=l});SD.setLots(all);n=jobs.length;fast=true}
+catch(e){if(!/Unknown action/i.test(e.message)){m.textContent='Not saved: '+(e.name=='AbortError'?'timed out':e.message)+'. Tap Save again (no duplicates).';drawRows();g('ibsv').disabled=false;return}}}
+if(!fast&&jobs.length){for(const {r,lot} of jobs){
 m.textContent='Saving '+(n+1)+' of '+todo.length+'…';
 try{const x=await SD.api({action:'inv_add',rid:r.rid,lot});const l=x.lot;SD.setLots(SD.lots().filter(q=>q.code!=l.code).concat([l]));r.done=l;n++}
 catch(e){m.textContent=n+' saved. Stopped at item '+(rows.indexOf(r)+1)+': '+(e.name=='AbortError'?'timed out':e.message)+'. Tap Save again to continue (no duplicates).';drawRows();g('ibsv').disabled=false;return}}
-let pf=0,pn=0;for(const r of rows){if(r.photo&&r.done&&!r.phDone){m.textContent='Uploading photo '+(pn+pf+1)+'…';try{await upPhoto(r.done,r.photo);r.phDone=true;pn++}catch(e){pf++;lastPhErr=phErr(e)}}}
+}
+let pf=0,pn=0;{const q=rows.filter(r=>r.photo&&r.done&&!r.phDone);let z=0;await Promise.all([0,1,2].map(async()=>{while(z<q.length){const r=q[z++];m.textContent='Uploading photos ('+(pn+pf+1)+' of '+q.length+')…';try{await upPhoto(r.done,r.photo);r.phDone=true;pn++}catch(e){pf++;lastPhErr=phErr(e)}}}))}
 m.textContent='';drawRows();showRes(addPurchase(rows.filter(r=>r.done).map(r=>r.done),bulkLid)+(pn?' · '+pn+' photo(s) saved':'')+(pf?' · '+pf+' photo(s) NOT saved ('+lastPhErr+') (open Check tab and tap Add photo)':''));g('ibsv').disabled=false};
 let bulkLid='',lastPhErr='';
 function showRes(kh){const d=rows.filter(r=>r.done).map(r=>r.done);g('ibl').replaceChildren(...d.map(l=>{const x=el('div');const b=el('b',String(l.code));x.append(b,document.createTextNode(' · ×'+l.qty+' · CP '+rs(l.cp)+' · Tag '+rs(l.tag)+' · Sell '+rs(l.sell)+(l.note?' · '+l.note:'')));return x}));if(kh)g('ibl').append(el('div',kh.replace(/^ · /,'')));g('ibres').hidden=false;g('ibres').classList.add('pop');g('ibres').scrollIntoView({block:'center'})}
